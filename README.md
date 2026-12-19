@@ -41,7 +41,79 @@
 ### Step 14: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int day, month, year;
+    int maxDays, leap;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &day, &month, &year);
+
+    // Check valid year and month
+    if (year <= 0 || month < 1 || month > 12)
+    {
+        printf("Invalid Date\n");
+        return 0;
+    }
+
+    // Check leap year
+    if ((year % 400 == 0) ||
+        (year % 4 == 0 && year % 100 != 0))
+    {
+        leap = 1;
+    }
+    else
+    {
+        leap = 0;
+    }
+
+    // Determine maximum days in the month
+    switch (month)
+    {
+        case 1:
+        case 3:
+        case 5:
+        case 7:
+        case 8:
+        case 10:
+        case 12:
+            maxDays = 31;
+            break;
+
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            maxDays = 30;
+            break;
+
+        case 2:
+            if (leap == 1)
+                maxDays = 29;
+            else
+                maxDays = 28;
+            break;
+    }
+
+    // Validate day
+    if (day >= 1 && day <= maxDays)
+    {
+        printf("The entered date is VALID.\n");
+    }
+    else
+    {
+        printf("The entered date is INVALID.\n");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="475" height="257" alt="Screenshot 2026-12-19 120114" src="https://github.com/user-attachments/assets/305baaa9-7871-4a20-a8c7-121b8f452bd8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +161,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+// Function to find maximum
+int max(int a, int b)
+{
+    if (a > b)
+        return a;
+    else
+        return b;
+}
+
+// Function to find minimum
+int min(int a, int b)
+{
+    if (a < b)
+        return a;
+    else
+        return b;
+}
+
+int main()
+{
+    int num1, num2;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("Maximum value = %d\n", max(num1, num2));
+    printf("Minimum value = %d\n", min(num1, num2));
+
+    return 0;
+}
+
 # Output:
+<img width="450" height="267" alt="Screenshot 2026-12-19 120153" src="https://github.com/user-attachments/assets/5d72cb41-1f7f-455b-988e-1671805bb329" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +245,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+
+#include <stdio.h>
+
+// Function to convert Celsius to Fahrenheit
+float celsiusToFahrenheit(float c)
+{
+    return (c * 9 / 5) + 32;
+}
+
+// Function to convert Fahrenheit to Celsius
+float fahrenheitToCelsius(float f)
+{
+    return (f - 32) * 5 / 9;
+}
+
+int main()
+{
+    float celsius, fahrenheit;
+
+    printf("Enter temperature in Celsius: ");
+    scanf("%f", &celsius);
+
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &fahrenheit);
+
+    printf("\nTemperature in Fahrenheit = %.2f", 
+           celsiusToFahrenheit(celsius));
+
+    printf("\nTemperature in Celsius = %.2f", 
+           fahrenheitToCelsius(fahrenheit));
+
+    return 0;
+}
+
 # Output:
+<img width="395" height="332" alt="Screenshot 2026-12-19 120240" src="https://github.com/user-attachments/assets/b9eccd76-9027-4d81-bbab-146e8a6526d6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +329,66 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+void spiralPrint(int a[4][4])
+{
+    int top = 0, bottom = 3;
+    int left = 0, right = 3;
+    int i;
+
+    while (top <= bottom && left <= right)
+    {
+        // Print top row
+        for (i = left; i <= right; i++)
+            printf("%d ", a[top][i]);
+        top++;
+
+        // Print right column
+        for (i = top; i <= bottom; i++)
+            printf("%d ", a[i][right]);
+        right--;
+
+        // Print bottom row
+        if (top <= bottom)
+        {
+            for (i = right; i >= left; i--)
+                printf("%d ", a[bottom][i]);
+            bottom--;
+        }
+
+        // Print left column
+        if (left <= right)
+        {
+            for (i = bottom; i >= top; i--)
+                printf("%d ", a[i][left]);
+            left++;
+        }
+    }
+}
+
+int main()
+{
+    int a[4][4], i, j;
+
+    printf("Enter 16 elements of the matrix:\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Spiral order:\n");
+    spiralPrint(a);
+
+    return 0;
+}
 # Output:
+<img width="466" height="257" alt="Screenshot 2026-12-19 120344" src="https://github.com/user-attachments/assets/96231427-c57d-48ac-8591-e30b42e6b8b8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +423,53 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void convert(char str[])
+{
+    int i, len;
+
+    len = strlen(str);
+
+    if (len > 0)
+    {
+        str[0] = toupper(str[0]);
+        str[len - 1] = toupper(str[len - 1]);
+    }
+
+    for (i = 0; i < len; i++)
+    {
+        if (str[i] == ' ')
+        {
+            if (i > 0)
+                str[i - 1] = toupper(str[i - 1]);
+
+            if (i < len - 1)
+                str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+}
+
+int main()
+{
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    str[strcspn(str, "\n")] = '\0';
+
+    convert(str);
+
+    printf("Converted string: %s", str);
+
+    return 0;
+}
 # Output:
+<img width="427" height="230" alt="Screenshot 2026-12-19 120500" src="https://github.com/user-attachments/assets/6bf4a872-87de-4a45-b162-b6f52ea9c8af" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
